@@ -20,10 +20,12 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Unicat Structure**:
+  - `src/cli/`: UI/IO logic
+  - `src/commands/`: Command handlers
+  - `src/llm/`: Provider logic
+  - `src/chat/`: State management
+- Tests mirror source structure (e.g. `src/cli/MyComponent.test.ts` or `tests/cli/`)
 
 <!-- 
   ============================================================================
@@ -88,12 +90,12 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Define interfaces in src/[module]/types.ts
+- [ ] T013 [P] [US1] Implement core logic in src/[module]/[feature].ts
+- [ ] T014 [US1] Add CLI interaction in src/cli/[view].ts
+- [ ] T015 [US1] Wire up command handler in src/commands/[command].ts
+- [ ] T016 [US1] Add validation (Zod) and error handling
+- [ ] T017 [US1] Add logging/telemetry if applicable
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
