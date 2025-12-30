@@ -31,3 +31,16 @@ export interface Session {
   status: SessionStatus;
   totalCost: number;
 }
+
+export interface SessionHistoryItem {
+  timestamp: number; // Unix timestamp in milliseconds
+  modelId: string; // ID of the model used
+}
+
+export interface WelcomeScreenOptions {
+  version: string;
+  model: string;
+  projectPath: string;
+  userName: string;
+  recentActivity: SessionHistoryItem[];
+}

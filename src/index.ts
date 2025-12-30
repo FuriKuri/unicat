@@ -1,10 +1,21 @@
 import { startRepl } from './cli/repl';
 import { logger } from './utils/logger';
 import { printSystemMessage } from './cli/output';
+import { addToSessionHistory } from './chat/persistence';
+import { sessionManager } from './chat/session';
 
 async function main() {
   // Handle SIGINT (Ctrl+C)
   process.on('SIGINT', () => {
+    // Save session context
+    const session = sessionManager.getSession();
+    if (session.currentModel) {
+      addToSessionHistory({
+        timestamp: Date.now(),
+        modelId: session.currentModel,
+      });
+    }
+
     process.stdout.write('\n'); // Move to new line
     printSystemMessage('Goodbye!');
     process.exit(0);

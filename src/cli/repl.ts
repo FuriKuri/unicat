@@ -5,7 +5,6 @@ import {
   startFunSpinner,
   stopSpinner,
   printError,
-  printSystemMessage,
   clearScreen,
 } from './output';
 import { displayCostSummary } from './cost-display';
@@ -14,7 +13,10 @@ import { sessionManager } from '../chat/session';
 import { streamChat } from '../llm/openrouter';
 import { truncateHistory } from '../chat/history';
 import type { Message } from '../types';
+import { renderWelcomeScreen, detectUserName } from './welcome';
 import { loadPreferences } from '../config/preferences';
+import { loadSessionHistory } from '../chat/persistence';
+import packageJson from '../../package.json';
 
 // Pricing cache (mock for MVP, in real app fetched from API)
 const mockPricing = { prompt: '5.00', completion: '15.00' };
@@ -28,10 +30,23 @@ export async function startRepl() {
     sessionManager.setModel(prefs.lastUsedModelId);
   }
 
-  printSystemMessage(
-    `Welcome to unicat! Model: ${sessionManager.getSession().currentModel}`
-  );
-  printSystemMessage(`Type '/help' for commands, '/exit' to quit.`);
+  // Load History
+  const recentActivity = loadSessionHistory();
+
+  // Render Welcome Screen
+  renderWelcomeScreen({
+    version: packageJson.version,
+    model: sessionManager.getSession().currentModel,
+    projectPath: process.cwd(),
+    userName: detectUserName(),
+    recentActivity,
+  });
+
+  // Removed old system messages since welcome screen covers it
+  // printSystemMessage(
+  //   `Welcome to unicat! Model: ${sessionManager.getSession().currentModel}`
+  // );
+  // printSystemMessage(`Type '/help' for commands, '/exit' to quit.`);
 
   while (true) {
     const session = sessionManager.getSession();
