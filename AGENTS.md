@@ -10,6 +10,8 @@ Auto-generated from all feature plans. Last updated: 2025-12-28
 - JSON file (e.g., `~/.unicat/preferences.json`) (006-persist-last-model)
 - TypeScript (Bun) + `chalk` (for styling, replacing requested `picocolors` to match existing deps), `os` (for user info). (007-welcome-screen)
 - JSON file at `~/.unicat/history.json` for session history. (007-welcome-screen)
+- TypeScript (Bun) + `chalk` (existing). (008-refine-welcome-screen)
+- JSON file at `~/.unicat/history.json` (existing). (008-refine-welcome-screen)
 
 - TypeScript (Bun) (001-llm-chat-cli)
 
@@ -29,9 +31,9 @@ npm test && npm run lint
 TypeScript (Bun): Follow standard conventions
 
 ## Recent Changes
+- 008-refine-welcome-screen: Added TypeScript (Bun) + `chalk` (existing).
 - 007-welcome-screen: Added TypeScript (Bun) + `chalk` (for styling, replacing requested `picocolors` to match existing deps), `os` (for user info).
 - 006-persist-last-model: Added TypeScript (Bun) + `zod` (validation), built-in `fs` (persistence)
-- 005-fun-loading-fix-prompt: Added TypeScript (Bun) + `ora` (for spinner), `chalk` (for styling)
 
 
 <!-- MANUAL ADDITIONS START -->

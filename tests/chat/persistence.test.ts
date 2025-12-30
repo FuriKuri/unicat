@@ -49,7 +49,7 @@ describe('Session History Persistence', () => {
 
     it('should return parsed history if file exists', () => {
       const mockData: SessionHistoryItem[] = [
-        { timestamp: 1000, modelId: 'model-a' },
+        { timestamp: 1000, modelId: 'model-a', preview: 'preview' },
       ];
       (fs.existsSync as unknown as Mock).mockReturnValue(true);
       (fs.readFileSync as unknown as Mock).mockReturnValue(

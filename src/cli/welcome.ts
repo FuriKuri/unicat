@@ -12,8 +12,8 @@ export function renderWelcomeScreen(options: WelcomeScreenOptions): void {
   // Clear screen logic might be needed, but usually handled by caller or clear command
   // For now, just print new lines if needed, or assume clean slate.
 
-  // 1. Logo
-  console.log(SPIKE_LOGO);
+  // 1. Logo (Removed per refined spec)
+  // console.log(SPIKE_LOGO);
 
   // 2. Header: Unicat v{version}
   const headerLine = `─ Unicat v${options.version} `.padEnd(80, '─');
@@ -94,7 +94,8 @@ export function renderWelcomeScreen(options: WelcomeScreenOptions): void {
   });
 
   // 4. Model (dimmed)
-  console.log(chalk.dim(options.model));
+  // Removed model name from header per refined spec
+  // console.log(chalk.dim(options.model));
 
   // 5. Project Path (dimmed)
   // Truncate path if too long (e.g., keep last 3 parts)
@@ -105,7 +106,8 @@ export function renderWelcomeScreen(options: WelcomeScreenOptions): void {
       displayPath = '...' + path.sep + parts.slice(-3).join(path.sep);
     }
   }
-  console.log(chalk.dim(displayPath));
+  // Add "current folder: " prefix per refined spec
+  console.log(chalk.dim(`current folder: ${displayPath}`));
 
   // 6. Tips (yellow)
   console.log(chalk.yellow('Tips for getting started'));
@@ -136,7 +138,8 @@ export function renderWelcomeScreen(options: WelcomeScreenOptions): void {
         timeString = rtf.format(diffHours, 'hour');
       else timeString = rtf.format(diffDays, 'day');
 
-      console.log(`${timeString} - ${item.modelId}`);
+      const previewText = item.preview ? ` - ${item.preview}` : '';
+      console.log(`${timeString} - ${item.modelId}${previewText}`);
     });
   }
 

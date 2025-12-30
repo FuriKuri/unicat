@@ -35,6 +35,7 @@ export interface Session {
 export interface SessionHistoryItem {
   timestamp: number; // Unix timestamp in milliseconds
   modelId: string; // ID of the model used
+  preview?: string; // Preview of the first user message
 }
 
 export interface WelcomeScreenOptions {
